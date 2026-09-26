@@ -1,0 +1,119 @@
+<html>
+  <head>
+    <title>Tutorial 3: Draw 2D Rabbit</title>
+  </head>
+
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+  </style>
+
+  <script src="primitives.js"></script>
+
+  <script>
+    window.onload = function() {
+      const canvas = document.getElementById('canvas');
+      const context = canvas.getContext('2d');
+      const imageData = createImageData(canvas.width, canvas.height);
+      context.putImageData(imageData, 0, 0);
+    };
+
+    function createImageData(width, height) {
+      const imageData = new ImageData(width, height);
+
+      // draw rabbit
+      for (let y = 0; y < height; y++) {
+        for (let x = 0; x < width; x++) {
+
+          // left eye
+          if (ellipse({ x, y }, { x: 200, y: 320, rx: 10, ry: 15 })) {
+            setColor(imageData, { x, y }, { r: 0, g: 0, b: 0, a: 255 });
+            continue;
+          }
+
+          // right eye
+          if (ellipse({ x, y }, { x: 300, y: 320, rx: 10, ry: 15 })) {
+            setColor(imageData, { x, y }, { r: 0, g: 0, b: 0, a: 255 });
+            continue;
+          }
+
+          // mouth
+          if (ellipse({ x, y }, { x: 250, y: 380, rx: 30, ry: 10 })) {
+            setColor(imageData, { x, y }, { r: 255, g: 192, b: 203, a: 255 });
+            continue;
+          }
+
+          // left ear
+          const leftEarPos = rotatePoint({ x, y }, { x: 180, y: 150 }, Math.PI / 12);
+          if (ellipse(leftEarPos, { x: 180, y: 150, rx: 40, ry: 130 })) {
+            setColor(imageData, { x, y }, { r: 255, g: 255, b: 255, a: 255 });
+            continue;
+          }
+
+          // right ear
+          const rightEarPos = rotatePoint({ x, y }, { x: 320, y: 150 }, -Math.PI / 12);
+          if (ellipse(rightEarPos, { x: 320, y: 150, rx: 40, ry: 130 })) {
+            setColor(imageData, { x, y }, { r: 255, g: 255, b: 255, a: 255 });
+            continue;
+          }
+
+          // face
+          if (ellipse({ x, y }, { x: 250, y: 300, rx: 140, ry: 120 })) {
+            setColor(imageData, { x, y }, { r: 255, g: 255, b: 255, a: 255 });
+            continue;
+          }
+
+          // body
+          if (ellipse({ x, y }, { x: 250, y: 520, rx: 150, ry: 150 })) {
+            setColor(imageData, { x, y }, { r: 202, g: 222, b: 255, a: 255 });
+            continue;
+          }
+          
+          // default color (gray)
+          setColor(imageData, { x, y }, { r: 128, g: 128, b: 128, a: 255 });
+        }
+      }
+
+      return imageData;
+    }
+
+    /*
+    * Draws a point on the image data.
+    * imageData: ImageData object
+    * pos: { x, y }
+    * color: { r, g, b, a }
+    */
+    function setColor(imageData, pos, color) {
+      const index = (pos.y * imageData.width + pos.x) * 4;
+      imageData.data[index + 0] = color.r;  // Red
+      imageData.data[index + 1] = color.g;  // Green
+      imageData.data[index + 2] = color.b;  // Blue
+      imageData.data[index + 3] = color.a;  // Alpha
+    }    
+
+    /*
+    * rotates a point around another point.
+    * pos: { x, y }
+    * center: { x, y }
+    * angle: in radians
+    */
+    function rotatePoint(pos, center, angle) {
+      const s = Math.sin(angle);
+      const c = Math.cos(angle);
+      const dx = pos.x - center.x;
+      const dy = pos.y - center.y;
+      return {
+        x: center.x + dx * c - dy * s,
+        y: center.y + dx * s + dy * c
+      };
+    }
+  </script>
+
+  <body>
+    <canvas id="canvas" width="500" height="500"></canvas>
+  </body>
+</html>

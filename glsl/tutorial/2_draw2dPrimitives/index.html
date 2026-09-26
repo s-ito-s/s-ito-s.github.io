@@ -1,0 +1,155 @@
+<html>
+  <head>
+    <title>Tutorial 2: Draw 2D Primitives</title>
+  </head>
+
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+  </style>
+
+  <script>
+    window.onload = function() {
+      const canvas = document.getElementById('canvas');
+      const context = canvas.getContext('2d');
+      const imageData = createImageData(canvas.width, canvas.height);
+      context.putImageData(imageData, 0, 0);
+    };
+
+    function createImageData(width, height) {
+      const imageData = new ImageData(width, height);
+
+      for (let y = 0; y < height; y++) {
+        for (let x = 0; x < width; x++) {
+
+          if (rectangle({ x, y }, { x: 50, y: 40, w: 80, h: 150 })) {
+            setColor(imageData, { x, y }, { r: 255, g: 0, b: 0, a: 255 });
+            continue;
+          }
+        
+          if (circle({ x, y }, { x: 250, y: 120, r: 60 })) {
+            setColor(imageData, { x, y }, { r: 0, g: 255, b: 0, a: 255 });
+            continue;
+          }
+
+          if (triangle({ x, y }, [ { x: 350, y: 100 }, { x: 400, y: 40 }, { x: 450, y: 180 } ])) {
+            setColor(imageData, { x, y }, { r: 0, g: 255, b: 255, a: 255 });
+            continue;
+          }
+
+          if (ellipse({ x, y }, { x: 250, y: 250, rx: 180, ry: 40 })) {
+            setColor(imageData, { x, y }, { r: 255, g: 0, b: 255, a: 255 });
+            continue;
+          }
+
+          // rotated rectangle
+          const rRectPos = rotatePoint({ x, y }, { x: 170, y: 380 }, Math.PI / 5);
+          if (rectangle(rRectPos, { x: 50, y: 340, w: 140, h: 80 })) {
+            setColor(imageData, { x, y }, { r: 0, g: 0, b: 255, a: 255 });
+            continue;
+          }
+
+          // rotated ellipse
+          const rEllipsePos = rotatePoint({ x, y }, { x: 350, y: 400 }, Math.PI * 4 / 5);
+          if (ellipse(rEllipsePos, { x: 350, y: 400, rx: 100, ry: 60 })) {
+            setColor(imageData, { x, y }, { r: 255, g: 165, b: 0, a: 255 });
+            continue;
+          }
+          
+          // default color (gray)
+          setColor(imageData, { x, y }, { r: 128, g: 128, b: 128, a: 255 });
+        }
+      }
+
+      return imageData;
+    }
+
+    /*
+    * Draws a point on the image data.
+    * imageData: ImageData object
+    * pos: { x, y }
+    * color: { r, g, b, a }
+    */
+    function setColor(imageData, pos, color) {
+      const index = (pos.y * imageData.width + pos.x) * 4;
+      imageData.data[index + 0] = color.r;  // Red
+      imageData.data[index + 1] = color.g;  // Green
+      imageData.data[index + 2] = color.b;  // Blue
+      imageData.data[index + 3] = color.a;  // Alpha
+    }    
+
+    /*
+    * Checks if a point is inside a rectangle.
+    * pos: { x, y }
+    * rect: { x, y, w, h }
+    */
+    function rectangle(pos, rect) {
+      return pos.x >= rect.x && 
+        pos.x <= rect.x + rect.w && 
+        pos.y >= rect.y && 
+        pos.y <= rect.y + rect.h;
+    }
+
+    /*
+    * Checks if a point is inside a circle.
+    * pos: { x, y }
+    * circle: { x, y, r }
+    */
+    function circle(pos, circle) {
+      const dx = pos.x - circle.x;
+      const dy = pos.y - circle.y;
+      return dx * dx + dy * dy <= circle.r * circle.r;
+    }
+
+    /*
+    * Checks if a point is inside a triangle.
+    * pos: { x, y }
+    * triangle: [ { x, y }, { x, y }, { x, y } ]
+    */
+    function triangle(pos, triangle) {
+      const [a, b, c] = triangle;
+      const area = (p1, p2, p3) => Math.abs((p1.x*(p2.y-p3.y) + p2.x*(p3.y-p1.y) + p3.x*(p1.y-p2.y)) / 2);
+      const A = area(a, b, c);
+      const A1 = area(pos, b, c);
+      const A2 = area(a, pos, c);
+      const A3 = area(a, b, pos);
+      return A === A1 + A2 + A3;
+    }
+
+    /*
+    * Checks if a point is inside an ellipse.
+    * pos: { x, y }
+    * ellipse: { x, y, rx, ry }
+    */
+    function ellipse(pos, ellipse) {
+      const dx = pos.x - ellipse.x;
+      const dy = pos.y - ellipse.y;
+      return (dx * dx) / (ellipse.rx * ellipse.rx) + (dy * dy) / (ellipse.ry * ellipse.ry) <= 1;
+    }
+
+    /*
+    * rotates a point around another point.
+    * pos: { x, y }
+    * center: { x, y }
+    * angle: in radians
+    */
+    function rotatePoint(pos, center, angle) {
+      const s = Math.sin(angle);
+      const c = Math.cos(angle);
+      const dx = pos.x - center.x;
+      const dy = pos.y - center.y;
+      return {
+        x: center.x + dx * c - dy * s,
+        y: center.y + dx * s + dy * c
+      };
+    }
+  </script>
+
+  <body>
+    <canvas id="canvas" width="500" height="500"></canvas>
+  </body>
+</html>
