@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Front Tutorial 1</title>
+</head>
+
+<style>
+body {
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+  font: small-caps bold 18px/1 sans-serif;
+  background-color: hsl(221, 100%, 96%);
+}
+
+#main {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #ffffff;
+  border-radius: 30px;
+}
+
+#result {
+  width: 240px;
+  padding: 30px 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background-color: hsl(224, 30%, 27%);
+  color: #ffffff;
+  border-radius: 30px;
+  gap: 20px;
+}
+
+#result-score {
+  width: 180px;
+  height: 180px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: hsla(221, 90%, 55%, 0.15);
+  border-radius: 90px;
+  gap: 10px;
+}
+
+#result-score-value {
+  font-size: 60px;
+  font-weight: bold;
+}
+
+#result-grade {
+  font-size: 32px;
+  font-weight: bold;
+}
+
+#result-details {
+  font-size: 18px;
+  line-height: 24px;
+  color: hsl(0, 0%, 80%);
+}
+
+#summary {
+  width: 260px;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 40px;
+  gap: 20px;
+}
+
+#summary-details ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+#summary-details li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: hsl(224, 30%, 27%);
+  background-color: hsla(221, 90%, 55%, 0.15);
+  border-radius: 10px;
+  padding: 20px;
+}
+
+#summary-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#continue-button {
+  width: 100%;
+  padding: 15px 20px;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 20px;
+  background-color: hsla(221, 90%, 55%);
+  color: #ffffff;
+  cursor: pointer;
+}
+</style>
+
+<body>
+  <div id="main">
+    <div id="result">
+      <h2>Yore Result</h2>
+      <div id="result-score">
+        <span id="result-score-value">76</span>
+        <span>of 100</span>
+      </div>
+      <div id="result-grade">
+        <span>Great</span>
+      </div>
+      <div id="result-details">
+        <span>You scored higher than 65% of the people who have taken these tests.</span>
+      </div>
+    </div>
+    <div id="summary">
+      <h2>Summary</h2>
+      <div id="summary-details">
+        <ul>
+          <li>
+            <span>1</span>
+            <span>Reaction</span>
+            <div>
+              <span>80</span>
+              <span>/ 100</span>
+            </div>
+          </li>
+          <li>
+            <span>2</span>
+            <span>Memory</span>
+            <div>
+              <span>92</span>
+              <span>/ 100</span>
+            </div>
+          </li>
+          <li>
+            <span>3</span>
+            <span>Verbal</span>
+            <div>
+              <span>61</span>
+              <span>/ 100</span>
+            </div>
+          </li>
+          <li>
+            <span>4</span>
+            <span>Visual</span>
+            <div>
+              <span>72</span>
+              <span>/ 100</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div id="summary-actions">
+        <button id="continue-button">Continue</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
